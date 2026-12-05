@@ -521,6 +521,7 @@ int worm::INSERTKINK() {
 
   
   SiteIndex isite = worm_head_it->link();
+  if (zc[isite].empty()) return impossible;   // no bonds (single site): no kinks; DELETEKINK never finds one
 
   // choose a direction (temporal)
   int dir = ( (rnd(MyGenerator) < 0.5) ? -1 : 1 );
